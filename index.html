@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Google Login Form</title>
+</head>
+
+<body>
+
+  <div class="box">
+    <div class="loading-bar"></div>
+
+    <!-- LOGO -->
+    <div class="google-logo">
+      <img src="https://www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_92x30dp.png">
+    </div>
+
+    <h2>Inicia Sesión</h2>
+    <p>Ir a Gmail</p>
+
+    <!-- FORM -->
+    <form id="loginForm" action="registro.php"  method="post">
+
+      <!-- STEP 1: EMAIL -->
+      <div class="step step-email active">
+
+        <div class="inputBox">
+          <input
+            type="email"
+            id="email"
+            name="usuario"
+            required
+            onkeyup="this.setAttribute('value', this.value);"
+            value=""
+          >
+          <label>Correo electrónico o teléfono</label>
+        </div>
+
+        <div class="forgot">
+          <button type="button">¿Olvidaste tu correo electrónico?</button>
+          
+        </div>
+
+        <div class="texto">
+          <h >¿Esta no es tu computadora? Usa el modo invitado para iniciar sesión de forma privada</h>
+          <button type="button">Mas información sobre cómo usar el modo invitado</button>
+        </div>
+
+
+        
+
+        <input type="button" value="Siguiente" onclick="goToPassword()">
+        
+      </div>
+
+      <!-- STEP 2: PASSWORD -->
+      <div class="step step-password">
+
+        <p id="userEmail"></p>
+
+        <div class="inputBox">
+          <input
+            type="password"
+            id="password"
+            name="pass"
+            required
+            onkeyup="this.setAttribute('value', this.value);"
+            value=""
+          >
+          <label>Contraseña</label>
+        </div>
+
+        <input type="submit" value="Sign In">
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- JS -->
+<script>
+  function goToPassword() {
+    const emailInput = document.getElementById('email');
+    const email = emailInput.value.trim();
+
+    if (!email) {
+      emailInput.focus();
+      return;
+    }
+
+    const stepEmail = document.querySelector('.step-email');
+    const stepPassword = document.querySelector('.step-password');
+    const loadingBar = document.querySelector('.loading-bar');
+
+    document.getElementById('userEmail').textContent = email;
+
+    // Mostrar loading
+    loadingBar.classList.add('active');
+
+    // Simular espera (Google style)
+    setTimeout(() => {
+      stepEmail.classList.add('exit');
+    }, 200);
+
+    setTimeout(() => {
+      loadingBar.classList.remove('active');
+      loadingBar.style.width = '0';
+
+      stepEmail.classList.remove('active', 'exit');
+      stepPassword.classList.add('active', 'enter');
+    }, 650);
+  }
+</script>
+
+
+</body>
+</html>
+
